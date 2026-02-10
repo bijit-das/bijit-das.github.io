@@ -1,0 +1,31 @@
+
+title: "Bijit Das"
+description: "PhD candidate in Sociology at EHESS & CMH. Research on social policy and social bonds using mixed and quantitative methods."
+url: "https://your-username.github.io"
+baseurl: ""
+author: "Bijit Das"
+lang: "en"
+timezone: "Europe/Paris"
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+permalink: /:title/
+
+nav:
+  - name: "Home"
+    url: "/"
+
+social:
+  name: "Bijit Das"
+  links:
+    - https://bsky.app/profile/bijitdas.bsky.social
+    - https://www.linkedin.com/in/bijitdas/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/og-image.jpg
