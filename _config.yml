@@ -11,14 +11,14 @@ baseurl: ""
 cv: "cv.pdf"
 
 # Email shown under the photo (written this way to slow down spam bots).
-email_display: "bijit.das (at) ehess (dot) fr"
+email_display: "bijit.das@ehess.fr"
 
 # Profile links shown as icons under the photo. Delete a line to hide its icon.
 profiles:
   institutional: https://cmh.ens.psl.eu/author/bijit-das/
   bluesky: https://bsky.app/profile/bijitdas.bsky.social
-  github: https://github.com/bijit-das
-  scholar: https://scholar.google.com/citations?hl=en&user=2wuYxZ4AAAAJ
+  #github: https://github.com/bijit-das
+  #scholar: https://scholar.google.com/citations?hl=en&user=2wuYxZ4AAAAJ
   linkedin: https://www.linkedin.com/in/bijitdas/
 
 # Paste the code from Google Search Console here (only the content="..." part).
