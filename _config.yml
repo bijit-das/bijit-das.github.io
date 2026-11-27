@@ -22,7 +22,7 @@ profiles:
   linkedin: https://www.linkedin.com/in/bijitdas/
 
 # Paste the code from Google Search Console here (only the content="..." part).
-google_site_verification: ""
+google_site_verification: "<meta name="google-site-verification" content="Z0QMLyTSDtIGv5Pm2aT3tPngTTw3qJn14Z92CsEHvHk" />"
 
 # ------------------------------------------------------------------
 #  Technical settings (no need to change)
