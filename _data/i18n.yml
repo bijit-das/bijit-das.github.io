@@ -1,0 +1,98 @@
+# Words used by the layout, in English (en) and French (fr).
+# You rarely need to edit this file.
+
+en:
+  html_lang: en
+  page_title: "Bijit Das, PhD candidate in Sociology at EHESS and CMH"
+  share_title: "Bijit Das, PhD candidate in Sociology at EHESS"
+  description: "Bijit Das, PhD candidate in sociology at EHESS and the Centre Maurice Halbwachs (CMH). Research on how social assistance beneficiaries build their futures and form their aspirations."
+  job_title: "PhD candidate in Sociology"
+  person_description: "PhD candidate in sociology at EHESS and the Centre Maurice Halbwachs, studying how social assistance beneficiaries build their futures and form their aspirations."
+  og_locale: en_GB
+  og_locale_alt: fr_FR
+  photo_alt: "Portrait of Bijit Das, PhD candidate in sociology at EHESS"
+  photo_alt_short: "Portrait of Bijit Das"
+  profiles_label: Profiles
+  cv_label: "CV (PDF)"
+  labels:
+    institutional: Institutional page
+    bluesky: Bluesky
+    github: GitHub
+    scholar: Google Scholar
+    linkedin: LinkedIn
+  nav:
+    research: Research
+    media: Media
+    teaching: Teaching
+    cv: CV
+  switch_label: FR
+  switch_url: /fr/
+  switch_lang: fr
+  switch_title: Version française
+  headings:
+    research: Research
+    working_papers: Working papers and work in progress
+    journal_articles: Publications in peer-reviewed journals
+    other_publications: Other publications
+    media: Media
+    op_eds: Op-eds and columns
+    interviews: Interviews, podcasts and videos
+    teaching: Teaching
+  abstract: Abstract
+  press: "Press:"
+  placeholder: placeholder
+  coming_soon: "Coming soon."
+  buttons: {}
+  updated: "last updated"
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]
+
+fr:
+  html_lang: fr
+  page_title: "Bijit Das, doctorant en sociologie à l’EHESS et au CMH"
+  share_title: "Bijit Das, doctorant en sociologie à l’EHESS"
+  description: "Bijit Das, doctorant en sociologie à l’EHESS et au Centre Maurice Halbwachs (CMH). Recherches sur la manière dont les bénéficiaires de l’aide sociale construisent leur avenir."
+  job_title: "Doctorant en sociologie"
+  person_description: "Doctorant en sociologie à l’EHESS et au Centre Maurice Halbwachs ; thèse sur la manière dont les bénéficiaires de l’aide sociale construisent leur avenir."
+  og_locale: fr_FR
+  og_locale_alt: en_GB
+  photo_alt: "Portrait de Bijit Das, doctorant en sociologie à l’EHESS"
+  photo_alt_short: "Portrait de Bijit Das"
+  profiles_label: Profils
+  cv_label: "CV (PDF)"
+  labels:
+    institutional: Page institutionnelle
+    bluesky: Bluesky
+    github: GitHub
+    scholar: Google Scholar
+    linkedin: LinkedIn
+  nav:
+    research: Recherche
+    media: Médias
+    teaching: Enseignement
+    cv: CV
+  switch_label: EN
+  switch_url: /
+  switch_lang: en
+  switch_title: English version
+  headings:
+    research: Recherche
+    working_papers: Documents de travail et travaux en cours
+    journal_articles: Articles dans des revues à comité de lecture
+    other_publications: Autres publications
+    media: Médias
+    op_eds: Tribunes et chroniques
+    interviews: Entretiens, podcasts et vidéos
+    teaching: Enseignement
+  abstract: Résumé
+  press: "Presse&nbsp;:"
+  placeholder: provisoire
+  coming_soon: "À venir."
+  # Button names translated on the French page (left: name used in research.yml)
+  buttons:
+    Data: Données
+    Slides: Présentation
+    Journal: Revue
+    Code: Code
+    Replication files: Fichiers de réplication
+  updated: "dernière mise à jour :"
+  months: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]

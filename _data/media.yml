@@ -1,0 +1,14 @@
+# =====================================================================
+#  MEDIA: same fields as research.yml (title, meta, meta_fr, buttons…).
+#  A heading with no entries is hidden; if both lists are empty,
+#  the whole Media section and its menu link are hidden.
+#
+#  Example:
+#  - title: "Title of the op-ed"
+#    meta: "The Conversation, March 2026."
+#    meta_fr: "The Conversation, mars 2026."
+# =====================================================================
+
+op_eds: []
+
+interviews: []

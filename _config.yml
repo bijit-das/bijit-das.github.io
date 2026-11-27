@@ -1,31 +1,37 @@
+# ------------------------------------------------------------------
+#  Site settings. Edit the values after the colons; keep the spacing.
+# ------------------------------------------------------------------
 
-title: "Bijit Das"
-description: "PhD candidate in Sociology at EHESS & CMH. Research on social policy and social bonds using mixed and quantitative methods."
-url: "https://bijit-das.github.io"
+title: Bijit Das
+url: https://bijit-das.github.io
 baseurl: ""
-author: "Bijit Das"
-lang: "en"
-timezone: "Europe/Paris"
 
-plugins:
-  - jekyll-seo-tag
-  - jekyll-sitemap
-  - jekyll-feed
+# Your CV file, uploaded at the top level of the repository.
+# Leave empty ("") to hide the CV links.
+cv: "cv.pdf"
 
-permalink: /:title/
+# Email shown under the photo (written this way to slow down spam bots).
+email_display: "bijit.das (at) ehess (dot) fr"
 
-nav:
-  - name: "Home"
-    url: "/"
+# Profile links shown as icons under the photo. Delete a line to hide its icon.
+profiles:
+  institutional: https://cmh.ens.psl.eu/author/bijit-das/
+  bluesky: https://bsky.app/profile/bijitdas.bsky.social
+  github: https://github.com/bijit-das
+  scholar: https://scholar.google.com/citations?hl=en&user=2wuYxZ4AAAAJ
+  linkedin: https://www.linkedin.com/in/bijitdas/
 
-social:
-  name: "Bijit Das"
-  links:
-    - https://bsky.app/profile/bijitdas.bsky.social
-    - https://www.linkedin.com/in/bijitdas/
+# Paste the code from Google Search Console here (only the content="..." part).
+google_site_verification: ""
 
-defaults:
-  - scope:
-      path: ""
-    values:
-      image: /assets/img/og-image.jpg
+# ------------------------------------------------------------------
+#  Technical settings (no need to change)
+# ------------------------------------------------------------------
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

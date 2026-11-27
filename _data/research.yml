@@ -1,0 +1,32 @@
+# =====================================================================
+#  RESEARCH: one block per paper. See README.md for a full guide.
+#
+#  Fields (only "title" is required):
+#    title:        paper title (shown on both pages)
+#    meta:         line under the title: co-authors, journal, date…
+#                  Markdown links work: [Name](https://link)
+#    meta_fr:      French version of "meta" (optional; else "meta" is used)
+#    buttons:      small buttons on the meta line, as   Label: link
+#    abstract:     shown when visitors click "+ Abstract"
+#    abstract_fr:  French abstract (optional)
+#    press:        press coverage line, always visible (Markdown links)
+#    placeholder:  true shows a yellow "placeholder" label; delete when real
+# =====================================================================
+#  Example (remove the "# " at the start of each line to use it):
+#
+#  - title: "My paper title"
+#    meta: "With [Co-author](https://link). Revise and resubmit, Sociologie."
+#    meta_fr: "Avec [Co-author](https://link). En révision, Sociologie."
+#    buttons:
+#      PDF: https://link-to-pdf
+#      Slides: https://link-to-slides
+#    abstract: "The abstract."
+#    abstract_fr: "Le résumé."
+#    press: "[Le Monde](https://link), [The Conversation](https://link)."
+# =====================================================================
+
+working_papers: []
+
+journal_articles: []
+
+other_publications: []

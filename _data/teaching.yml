@@ -1,0 +1,23 @@
+# =====================================================================
+#  TEACHING: one block per academic year, newest first.
+#
+#    year / place / place_fr     line above the courses
+#    courses:
+#      - title:      course name (title_fr: optional French name)
+#        url:        link to Moodle / Drive ("" for no link)
+#        details:    level etc. (details_fr: French version)
+# =====================================================================
+
+- year: "2026–2027"
+  place: "Sciences Po Paris (Reims campus)"
+  place_fr: "Sciences Po Paris (campus de Reims)"
+  courses:
+    - title: "Gender Inequalities in the Social Sciences"
+      url: "#"
+      details: "2nd-year undergraduate"
+      details_fr: "2<sup>e</sup> année de licence"
+    - title: "Introduction to Sociology"
+      title_fr: "Introduction à la sociologie"
+      url: "#"
+      details: "(conférence de méthode), 1st-year undergraduate"
+      details_fr: "(conférence de méthode), 1<sup>re</sup> année de licence"

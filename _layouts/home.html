@@ -1,0 +1,179 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign home = site.url | append: '/' -%}
+{%- assign fr_url = site.url | append: '/fr/' -%}
+{%- capture self_url -%}{{ site.url }}{{ page.url }}{%- endcapture -%}
+{%- assign m = site.time | date: "%-m" | minus: 1 -%}
+{%- assign n_research = 0 -%}{%- for g in site.data.research -%}{%- if g[1] -%}{%- assign n_research = n_research | plus: g[1].size -%}{%- endif -%}{%- endfor -%}
+{%- assign n_media = 0 -%}{%- for g in site.data.media -%}{%- if g[1] -%}{%- assign n_media = n_media | plus: g[1].size -%}{%- endif -%}{%- endfor -%}
+{%- assign n_teaching = site.data.teaching | size -%}
+<!DOCTYPE html>
+<html lang="{{ t.html_lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t.page_title }}</title>
+<meta name="description" content="{{ t.description }}">
+<meta name="author" content="Bijit Das">
+<link rel="canonical" href="{{ self_url }}">
+<link rel="alternate" hreflang="en" href="{{ home }}">
+<link rel="alternate" hreflang="fr" href="{{ fr_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ home }}">
+<meta name="theme-color" content="#ffffff">
+{%- if site.google_site_verification and site.google_site_verification != "" %}
+<meta name="google-site-verification" content="{{ site.google_site_verification }}">
+{%- endif %}
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{ t.share_title }}">
+<meta property="og:description" content="{{ t.description }}">
+<meta property="og:url" content="{{ self_url }}">
+<meta property="og:image" content="{{ site.url }}/photo.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="{{ t.photo_alt_short }}">
+<meta property="og:locale" content="{{ t.og_locale }}">
+<meta property="og:locale:alternate" content="{{ t.og_locale_alt }}">
+<meta property="profile:first_name" content="Bijit">
+<meta property="profile:last_name" content="Das">
+<meta name="twitter:card" content="summary">
+
+<link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Person",
+ "@id": "{{ home }}#person",
+ "name": "Bijit Das",
+ "url": "{{ home }}",
+ "image": "{{ site.url }}/photo.jpg",
+ "jobTitle": {{ t.job_title | jsonify }},
+ "description": {{ t.person_description | jsonify }},
+ "affiliation": [
+  {"@type": "CollegeOrUniversity", "name": "École des hautes études en sciences sociales (EHESS)", "url": "https://www.ehess.fr/"},
+  {"@type": "ResearchOrganization", "name": "Centre Maurice Halbwachs (CMH)", "url": "https://cmh.ens.psl.eu/"}
+ ],
+ "memberOf": {"@type": "Organization", "name": "Inégalités et Solidarités (InéS), Centre Maurice Halbwachs"},
+ "worksFor": {"@type": "Organization", "name": "Groupe Technologia"},
+ "knowsAbout": ["Sociology", "Aspirations", "Social assistance", "Social action", "Social ties", "Recognition", "Inequalities", "Mixed methods", "Sociologie", "Aide sociale", "Aspirations des bénéficiaires de l’aide sociale"],
+ "sameAs": [{% for pr in site.profiles %}{{ pr[1] | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+}
+</script>
+<style>
+{% include style.css %}</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <h1 class="brand"><a href="#top">Bijit Das</a></h1>
+    <nav>
+      {%- if n_research > 0 %}
+      <a href="#research">{{ t.nav.research }}</a>
+      {%- endif %}
+      {%- if n_media > 0 %}
+      <a href="#media">{{ t.nav.media }}</a>
+      {%- endif %}
+      {%- if n_teaching > 0 %}
+      <a href="#teaching">{{ t.nav.teaching }}</a>
+      {%- endif %}
+      {%- if site.cv and site.cv != "" %}
+      <a href="/{{ site.cv }}">{{ t.nav.cv }}</a>
+      {%- endif %}
+      <a class="lang" href="{{ t.switch_url }}" hreflang="{{ t.switch_lang }}" lang="{{ t.switch_lang }}" title="{{ t.switch_title }}">{{ t.switch_label }}</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero" id="about">
+    <aside class="card">
+      <img src="/photo.webp" width="240" height="240" alt="{{ t.photo_alt }}" fetchpriority="high" decoding="async">
+      <p class="email">{{ site.email_display }}</p>
+      {% include icons.html %}
+    </aside>
+    <div class="about">
+{{ content }}
+    </div>
+  </div>
+
+  {%- if n_research > 0 %}
+  <section id="research">
+    <h2>{{ t.headings.research }}</h2>
+    {%- assign groups = "working_papers,journal_articles,other_publications" | split: "," %}
+    {%- for g in groups %}
+    {%- assign items = site.data.research[g] %}
+    {%- if items and items.size > 0 %}
+
+    <h3>{{ t.headings[g] }}</h3>
+    {%- for p in items %}
+{% include item.html %}
+    {%- endfor %}
+    {%- endif %}
+    {%- endfor %}
+  </section>
+  {%- endif %}
+
+  {%- if n_media > 0 %}
+  <section id="media">
+    <h2>{{ t.headings.media }}</h2>
+    {%- assign groups = "op_eds,interviews" | split: "," %}
+    {%- for g in groups %}
+    {%- assign items = site.data.media[g] %}
+
+    {%- if items and items.size > 0 %}
+
+    <h3>{{ t.headings[g] }}</h3>
+    {%- for p in items %}
+{% include item.html %}
+    {%- endfor %}
+    {%- endif %}
+    {%- endfor %}
+  </section>
+  {%- endif %}
+
+  {%- if n_teaching > 0 %}
+  <section id="teaching">
+    <h2>{{ t.headings.teaching }}</h2>
+    {%- capture k_place -%}place_{{ page.lang }}{%- endcapture -%}
+    {%- capture k_ctitle -%}title_{{ page.lang }}{%- endcapture -%}
+    {%- capture k_details -%}details_{{ page.lang }}{%- endcapture -%}
+    {%- for y in site.data.teaching %}
+    {%- assign y_place = y[k_place] | default: y.place %}
+    <p class="year">{{ y.year }}{% if y_place %}, {{ y_place }}{% endif %}</p>
+    <ul class="teach">
+      {%- for c in y.courses %}
+      {%- assign c_title = c[k_ctitle] | default: c.title %}
+      {%- assign c_details = c[k_details] | default: c.details %}
+      <li>{% if c.url and c.url != "" %}<a class="course" href="{{ c.url }}">{{ c_title }}</a>{% else %}<strong class="course-plain">{{ c_title }}</strong>{% endif %}{% if c_details %}{% assign c_first = c_details | slice: 0 %}<span class="meta">{% if c_first == "(" %} {% else %}, {% endif %}{{ c_details }}</span>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+    {%- endfor %}
+  </section>
+  {%- endif %}
+
+</main>
+
+<!-- Icons: Font Awesome Free (CC BY 4.0), fontawesome.com -->
+<footer>
+  <p>© Bijit Das {{ site.time | date: "%Y" }}, {{ t.updated }} {{ t.months[m] }} {{ site.time | date: "%Y" }}</p>
+</footer>
+
+<script>
+  // highlight the nav link for the section in view
+  const links=[...document.querySelectorAll('.bar nav a[href^="#"]')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}
+  }),{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('section[id], .hero[id]').forEach(s=>io.observe(s));
+  // open all abstracts when printing
+  addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+</script>
+</body>
+</html>

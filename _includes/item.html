@@ -1,0 +1,21 @@
+{%- comment -%} One paper / media entry. Expects `p` (the entry) and `t` (translations). {%- endcomment -%}
+{%- capture k_meta -%}meta_{{ page.lang }}{%- endcapture -%}
+{%- capture k_abs -%}abstract_{{ page.lang }}{%- endcapture -%}
+{%- capture k_press -%}press_{{ page.lang }}{%- endcapture -%}
+{%- capture k_title -%}title_{{ page.lang }}{%- endcapture -%}
+{%- assign i_title = p[k_title] | default: p.title -%}
+{%- assign i_meta = p[k_meta] | default: p.meta -%}
+{%- assign i_abs = p[k_abs] | default: p.abstract -%}
+{%- assign i_press = p[k_press] | default: p.press -%}
+    <div class="item">
+      <span class="title"{% if p.lang %} lang="{{ p.lang }}"{% endif %}>{{ i_title | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if p.placeholder %} <span class="tag">{{ t.placeholder }}</span>{% endif %}</span>
+      {%- if i_meta or p.buttons %}
+      <span class="meta">{{ i_meta | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if p.buttons %} <span class="chips">{% for b in p.buttons %}{% assign b_label = t.buttons[b[0]] | default: b[0] %}<a href="{{ b[1] }}">{{ b_label }}</a>{% endfor %}</span>{% endif %}</span>
+      {%- endif %}
+      {%- if i_abs %}
+      <details><summary>{{ t.abstract }}</summary><div class="abs">{{ i_abs | markdownify }}</div></details>
+      {%- endif %}
+      {%- if i_press %}
+      <p class="press"><span class="lbl">{{ t.press }}</span> {{ i_press | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      {%- endif %}
+    </div>
