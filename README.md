@@ -1,4 +1,4 @@
-# bijit-das.github.io
+# Personal website (bijit-das.github.io)
 
 Personal academic website of Bijit Das: <https://bijit-das.github.io> (English) and <https://bijit-das.github.io/fr/> (French).
 
